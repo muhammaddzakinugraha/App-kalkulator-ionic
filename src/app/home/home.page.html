@@ -1,20 +1,56 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>Kalkulator</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content fullscreen>
+  <div class="calculator">
+    <!-- Display -->
+    <div class="display">
+      <div class="expression">{{ expression }}</div>
+      <div class="result">{{ result }}</div>
+    </div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <!-- Tombol -->
+    <div class="buttons">
+      <ion-grid>
+        <ion-row>
+          <ion-col><ion-button expand="block" color="warning" (click)="clear()">AC</ion-button></ion-col>
+          <ion-col><ion-button expand="block" color="warning" (click)="backspace()">⌫</ion-button></ion-col>
+          <ion-col><ion-button expand="block" color="warning" (click)="append('(')">(</ion-button></ion-col>
+          <ion-col><ion-button expand="block" color="warning" (click)="append(')')">)</ion-button></ion-col>
+          <ion-col><ion-button expand="block" color="warning" (click)="appendPercent()">%</ion-button></ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col><ion-button expand="block" color="primary" (click)="append('7')">7</ion-button></ion-col>
+          <ion-col><ion-button expand="block" color="primary" (click)="append('8')">8</ion-button></ion-col>
+          <ion-col><ion-button expand="block" color="primary" (click)="append('9')">9</ion-button></ion-col>
+          <ion-col><ion-button expand="block" color="warning" (click)="append('÷')">÷</ion-button></ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col><ion-button expand="block" color="primary" (click)="append('4')">4</ion-button></ion-col>
+          <ion-col><ion-button expand="block" color="primary" (click)="append('5')">5</ion-button></ion-col>
+          <ion-col><ion-button expand="block" color="primary" (click)="append('6')">6</ion-button></ion-col>
+          <ion-col><ion-button expand="block" color="warning" (click)="append('×')">×</ion-button></ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col><ion-button expand="block" color="primary" (click)="append('1')">1</ion-button></ion-col>
+          <ion-col><ion-button expand="block" color="primary" (click)="append('2')">2</ion-button></ion-col>
+          <ion-col><ion-button expand="block" color="primary" (click)="append('3')">3</ion-button></ion-col>
+          <ion-col><ion-button expand="block" color="warning" (click)="append('-')">−</ion-button></ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col><ion-button expand="block" color="primary" (click)="append('0')">0</ion-button></ion-col>
+          <ion-col><ion-button expand="block" color="primary" (click)="append('.')">.</ion-button></ion-col>
+          <ion-col><ion-button expand="block" color="light" (click)="calculate()">=</ion-button></ion-col>
+          <ion-col><ion-button expand="block" color="warning" (click)="append('+')">+</ion-button></ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
   </div>
 </ion-content>
