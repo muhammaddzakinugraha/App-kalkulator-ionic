@@ -1,0 +1,7 @@
+{
+  "name": "Kalkulator",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
